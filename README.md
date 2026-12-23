@@ -99,11 +99,30 @@ source .venv/bin/activate
 # Install dependencies
 pip install -r requirements.txt
 
+# Optional: Set environment variables (see .env.example)
+# Example:
+# ALLOWED_ORIGINS=http://localhost:5173,http://localhost:3000
+# MAX_ROWS=5000
+# MAX_FILE_SIZE_MB=50
+
 # Run development server
 uvicorn app.main:app --reload
 ```
 
 The API will be available at `http://localhost:8000`
+
+API documentation (Swagger UI) is available at `http://localhost:8000/docs`
+
+### API Endpoints
+
+- `GET /health` - Health check endpoint
+- `GET /info` - Model information, classes, features, and metrics
+- `GET /sample` - Download sample_flows.csv
+- `POST /predict` - Upload CSV file and classify flows with both models
+  - Form field: `file` (CSV upload)
+  - Returns: upload_id, row counts, warnings, class summaries, and predictions
+  - Max file size: 50 MB
+  - Max rows processed: 5000 (configurable via MAX_ROWS env var)
 
 ### Frontend
 
