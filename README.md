@@ -13,6 +13,7 @@ XAI-IDS is a university cyber security project that allows users to:
 
 - **Backend**: Python 3.11 + FastAPI
 - **Frontend**: React + Vite (JavaScript)
+- **Charts**: Recharts
 - **Models**: Random Forest, KNN (scikit-learn)
 - **Explainability**: SHAP, LIME
 
@@ -153,7 +154,10 @@ npm run dev
 The frontend will be available at `http://localhost:5173`
 
 **Frontend Features:**
-- **Dashboard**: Welcome page with navigation
+- **Dashboard**: Welcome page with "Get Started" button
+  - Global feature importance chart (mean absolute SHAP values)
+  - Upload statistics: total flows, attacks/normal counts for each model
+  - Attacks by class chart (RF vs KNN comparison)
 - **Upload Page**: Drag-and-drop CSV upload or "Try with Sample Data" button
   - Max file size: 50 MB
   - Validates CSV format
@@ -165,10 +169,38 @@ The frontend will be available at `http://localhost:5173`
   - Filters: Class, Severity, Attacks Only (default on), Disagreements Only
   - Sortable table by confidence or severity
   - Pagination with 25 rows per page
-  - Clickable rows to view alert details (placeholder for Phase 4)
+  - Clickable rows to view alert details
   - Severity badges (High/Medium/Low/None) with color coding
   - Shows true label if present in uploaded file
   - Shows model agreement status
+- **Alert Detail Page** (`/alerts/:id`): Detailed explanation for individual alerts
+  - Shows row ID, both models' predictions, confidence, severity, and true label
+  - Model switch: Random Forest (SHAP) or KNN (LIME)
+  - Horizontal bar chart of all 15 feature contributions, sorted by magnitude
+  - Color-coded contributions: green for "supports", red for "opposes"
+  - Legend for contribution directions
+  - Table with feature, original value, and contribution
+  - Plain-English summary of top contributing features
+  - Backend warnings (e.g., Destination Port bias) in visible banner
+  - Note: SHAP and LIME values use different scales
+  - Previous, Next, and Back to Alerts navigation buttons
+  - Loading and error states
+  - Handles expired uploads (404) with prompt to re-upload
+- **Compare Page**: Side-by-side model comparison
+  - RF and KNN metrics comparison: Accuracy, F1, MCC, AUC-ROC, Precision, Recall
+  - Bar chart visualization of metrics
+  - Note: Testing used up to 20,000 rows per class
+  - Confusion matrix images for both models (docs/confusion_rf.png, docs/confusion_knn.png)
+  - For current upload: agreement percentage and disagreement table
+  - Clickable disagreement rows linking to detail page
+- **About Page**: Project information
+  - Project goal and overview
+  - Reference to XAI-IDS paper (Applied Sciences, 2024)
+  - Dataset information: CICIDS-2017 with 7 attack classes
+  - Pipeline overview (data preprocessing, training, prediction, explanation, analysis)
+  - How to use the app instructions
+  - Limitations: few Infiltration/Web Attack rows, duplicate removal using 15 features, limited test rows, Destination Port bias, KNN slowness
+  - Technical notes on SHAP vs LIME scales and upload sessions
 
 To build for production:
 

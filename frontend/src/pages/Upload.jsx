@@ -7,7 +7,7 @@ const MAX_FILE_SIZE_MB = 50;
 
 function Upload() {
   const navigate = useNavigate();
-  const { setPredictionData } = usePrediction();
+  const { setPredictionData, setUploadId } = usePrediction();
   const [isDragging, setIsDragging] = useState(false);
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -73,6 +73,7 @@ function Upload() {
     try {
       const result = await predict(file);
       setPredictionData(result);
+      setUploadId(result.upload_id);
       setWarnings(result.warnings || []);
       
       // Navigate to alerts page after a short delay to show warnings
@@ -99,6 +100,7 @@ function Upload() {
       // Upload it
       const result = await predict(sampleFile);
       setPredictionData(result);
+      setUploadId(result.upload_id);
       setWarnings(result.warnings || []);
       
       setTimeout(() => {
