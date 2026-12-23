@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from 'recharts';
 import { explain } from '../api/client';
 import { usePrediction } from '../contexts/PredictionContext';
 
@@ -270,14 +270,13 @@ function AlertDetail() {
                     formatter={(value, name) => [value.toFixed(4), 'Contribution']}
                     labelFormatter={(label) => `Feature: ${label}`}
                   />
-                  <Legend />
-                  <Bar 
-                    dataKey="contribution" 
+                  <Legend iconType="rect" />
+                  <Bar
+                    dataKey="contribution"
                     name="Contribution"
-                    fill={(entry) => entry.direction === 'supports' ? supportsColor : opposesColor}
                   >
                     {chartData.map((entry, index) => (
-                      <rect key={`bar-${index}`} fill={entry.direction === 'supports' ? supportsColor : opposesColor} />
+                      <Cell key={`cell-${index}`} fill={entry.direction === 'supports' ? supportsColor : opposesColor} />
                     ))}
                   </Bar>
                 </BarChart>

@@ -168,7 +168,7 @@ function Compare() {
               <XAxis dataKey="metric" />
               <YAxis />
               <Tooltip formatter={(value) => value.toFixed(4)} />
-              <Legend />
+              <Legend iconType="rect" />
               <Bar dataKey="rf" name="Random Forest" fill="#2563eb" />
               <Bar dataKey="knn" name="KNN" fill="#f59e0b" />
             </BarChart>
