@@ -241,11 +241,41 @@ def test_predict_severity_benign():
     """Test severity is None for BENIGN."""
     csv_content = """Packet Length Std,Total Length of Bwd Packets,Subflow Bwd Bytes,Destination Port,Packet Length Variance,Bwd Packet Length Mean,Avg Bwd Segment Size,Bwd Packet Length Max,Init_Win_Bytes_Backward,Total Length of Fwd Packets,Subflow Fwd Bytes,Init_Win_Bytes_Forward,Average Packet Size,Packet Length Mean,Max Packet Length
 0.0,6.0,6.0,8127.0,0.0,6.0,6.0,6.0,256.0,6.0,6.0,115.0,9.0,6.0,6.0"""
-    
+
     files = {"file": ("test.csv", csv_content.encode(), "text/csv")}
     response = client.post("/predict", files=files)
-    
+
     assert response.status_code == 200
     data = response.json()
     # For benign traffic, severity should be "None"
     assert data["rows"][0]["rf"]["severity"] == "None" or data["rows"][0]["rf"]["label"] != "BENIGN"
+
+
+def test_predict_openapi_multipart_only():
+    """Test that /openapi.json lists only multipart/form-data for POST /predict."""
+    response = client.get("/openapi.json")
+    assert response.status_code == 200
+
+    openapi_spec = response.json()
+
+    # Get the /predict endpoint
+    predict_path = openapi_spec["paths"]["/predict"]
+    predict_post = predict_path["post"]
+
+    # Check request body content types
+    request_body = predict_post.get("requestBody")
+    assert request_body is not None, "predict endpoint should have a requestBody"
+
+    content_types = list(request_body["content"].keys())
+    assert content_types == ["multipart/form-data"], (
+        f"POST /predict should only accept multipart/form-data, got: {content_types}"
+    )
+
+    # FastAPI uses a $ref to the schema component
+    schema_ref = request_body["content"]["multipart/form-data"]["schema"]["$ref"]
+    assert schema_ref == "#/components/schemas/Body_predict_predict_post"
+
+    # Follow the reference to get the actual schema
+    body_schema = openapi_spec["components"]["schemas"]["Body_predict_predict_post"]
+    assert "file" in body_schema["properties"], "file field should be in schema"
+    assert body_schema["required"] == ["file"], "file should be required"

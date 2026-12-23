@@ -6,7 +6,7 @@ import uuid
 from typing import List
 
 import pandas as pd
-from fastapi import APIRouter, UploadFile, HTTPException, Form
+from fastapi import APIRouter, UploadFile, HTTPException, File
 from fastapi.responses import JSONResponse
 
 from app.schemas import PredictResponse, RowPrediction, PredictionResult, ClassSummary
@@ -21,8 +21,13 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
-@router.post("/predict", response_model=PredictResponse)
-async def predict(file: UploadFile = Form(...)):
+@router.post(
+    "/predict",
+    response_model=PredictResponse,
+    summary="Predict",
+    description="Upload a CSV file and classify each flow with both models."
+)
+async def predict(file: UploadFile = File(..., description="CSV file to classify")):
     """
     Upload a CSV file and classify each flow with both models.
     
