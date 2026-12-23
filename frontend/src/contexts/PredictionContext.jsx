@@ -4,10 +4,13 @@ const PredictionContext = createContext(null);
 
 export function PredictionProvider({ children }) {
   const [predictionData, setPredictionData] = useState(null);
+  const [uploadId, setUploadId] = useState(null);
 
   const value = {
     predictionData,
     setPredictionData,
+    uploadId,
+    setUploadId,
   };
 
   return (
