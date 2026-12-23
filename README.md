@@ -123,6 +123,14 @@ API documentation (Swagger UI) is available at `http://localhost:8000/docs`
   - Returns: upload_id, row counts, warnings, class summaries, and predictions
   - Max file size: 50 MB
   - Max rows processed: 5000 (configurable via MAX_ROWS env var)
+- `GET /explain/{upload_id}/{row_id}?model=rf|knn` - Explain a specific prediction
+  - `upload_id`: ID from /predict response
+  - `row_id`: Row index (0-based) from uploaded file
+  - `model`: "rf" for Random Forest (SHAP) or "knn" for KNN (LIME)
+  - Returns: model, method, predicted_label, confidence, feature contributions (15 features with original values, contributions, and directions), summary of top 3, and warnings
+  - Warns if Destination Port is among top 3 features
+- `GET /global-importance` - Global feature importance using mean absolute SHAP values
+  - Returns: ranked list of features with mean absolute SHAP values (computed on background_scaled.csv, cached)
 
 ### Frontend
 
