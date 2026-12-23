@@ -1,0 +1,103 @@
+{
+  "sklearn_version": "1.6.1",
+  "classes": [
+    "BENIGN",
+    "Bot",
+    "Brute Force",
+    "DoS",
+    "Infiltration",
+    "PortScan",
+    "Web Attack"
+  ],
+  "features": [
+    "Packet Length Std",
+    "Total Length of Bwd Packets",
+    "Subflow Bwd Bytes",
+    "Destination Port",
+    "Packet Length Variance",
+    "Bwd Packet Length Mean",
+    "Avg Bwd Segment Size",
+    "Bwd Packet Length Max",
+    "Init_Win_Bytes_Backward",
+    "Total Length of Fwd Packets",
+    "Subflow Fwd Bytes",
+    "Init_Win_Bytes_Forward",
+    "Average Packet Size",
+    "Packet Length Mean",
+    "Max Packet Length"
+  ],
+  "group_labels": true,
+  "rows_loaded": 2830743,
+  "rows_removed_nan_inf": 0,
+  "rows_removed_duplicates": 1904825,
+  "rows_kept": 925918,
+  "class_counts": {
+    "BENIGN": 848620,
+    "DoS": 73395,
+    "PortScan": 2237,
+    "Bot": 785,
+    "Brute Force": 707,
+    "Web Attack": 138,
+    "Infiltration": 36
+  },
+  "train_per_class": 20000,
+  "eval_cap_per_class": 20000,
+  "split": "70/30 stratified",
+  "scaling": "min-max (clip=True)",
+  "rf_settings": {
+    "n_estimators": 100,
+    "max_depth": 10,
+    "min_samples_split": 2
+  },
+  "knn_settings": {
+    "n_neighbors": 5,
+    "weights": "uniform",
+    "algorithm": "auto"
+  },
+  "results": {
+    "RF (ours)": {
+      "Acc": 0.989,
+      "Prec": 0.772,
+      "Rec": 0.921,
+      "F1": 0.803,
+      "Bacc": 0.921,
+      "Mcc": 0.979,
+      "AucRoc": 0.999,
+      "Train s": 18.475,
+      "Predict s": 0.751
+    },
+    "RF (paper)": {
+      "Acc": 0.98,
+      "Prec": 0.93,
+      "Rec": 0.93,
+      "F1": 0.93,
+      "Bacc": 0.96,
+      "Mcc": 0.92,
+      "AucRoc": 0.99,
+      "Train s": NaN,
+      "Predict s": NaN
+    },
+    "KNN (ours)": {
+      "Acc": 0.985,
+      "Prec": 0.699,
+      "Rec": 0.883,
+      "F1": 0.766,
+      "Bacc": 0.883,
+      "Mcc": 0.973,
+      "AucRoc": 0.943,
+      "Train s": 1.67,
+      "Predict s": 4.574
+    },
+    "KNN (paper)": {
+      "Acc": 0.99,
+      "Prec": 0.97,
+      "Rec": 0.97,
+      "F1": 0.97,
+      "Bacc": 0.98,
+      "Mcc": 0.96,
+      "AucRoc": 0.89,
+      "Train s": NaN,
+      "Predict s": NaN
+    }
+  }
+}
