@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.artifacts import artifacts
-from app.routers import health, info, sample, predict
+from app.routers import health, info, sample, predict, explain
 
 # Configure logging
 logging.basicConfig(
@@ -50,3 +50,5 @@ app.include_router(health.router, tags=["Health"])
 app.include_router(info.router, tags=["Info"])
 app.include_router(sample.router, tags=["Sample"])
 app.include_router(predict.router, tags=["Predict"])
+app.include_router(explain.router, prefix="/explain", tags=["Explain"])
+app.include_router(explain.global_router, tags=["Explain"])

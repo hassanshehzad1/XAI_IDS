@@ -67,3 +67,34 @@ class PredictResponse(BaseModel):
     warnings: List[str]
     summary: Dict[str, ClassSummary]
     rows: List[RowPrediction]
+
+
+class FeatureContribution(BaseModel):
+    """Single feature contribution to a prediction."""
+    feature: str
+    original_value: float
+    contribution: float
+    direction: str  # "supports" or "opposes"
+
+
+class ExplainResponse(BaseModel):
+    """Explain endpoint response."""
+    model: str  # "rf" or "knn"
+    method: str  # "SHAP" or "LIME"
+    predicted_label: str
+    confidence: float
+    contributions: List[FeatureContribution]
+    summary: str  # Plain English summary of top 3
+    warnings: List[str]
+
+
+class GlobalImportanceFeature(BaseModel):
+    """Global feature importance."""
+    feature: str
+    mean_abs_shap: float
+    rank: int
+
+
+class GlobalImportanceResponse(BaseModel):
+    """Global importance endpoint response."""
+    features: List[GlobalImportanceFeature]
