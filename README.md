@@ -79,17 +79,22 @@ xai-ids/
 
 ### Backend
 
+**Requires Python 3.11**
+
 From the `backend` directory:
 
 ```bash
-# Create virtual environment
-python -m venv venv
+# Create virtual environment with Python 3.11
+# On Windows:
+py -3.11 -m venv .venv
+# On Unix:
+python3.11 -m venv .venv
 
 # Activate virtual environment
 # On Windows:
-venv\Scripts\activate
+.venv\Scripts\activate
 # On Unix:
-source venv/bin/activate
+source .venv/bin/activate
 
 # Install dependencies
 pip install -r requirements.txt
