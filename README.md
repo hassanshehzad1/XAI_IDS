@@ -134,11 +134,17 @@ API documentation (Swagger UI) is available at `http://localhost:8000/docs`
 
 ### Frontend
 
+**Requires Node.js and npm**
+
 From the `frontend` directory:
 
 ```bash
 # Install dependencies
 npm install
+
+# Set environment variables (optional, defaults to http://localhost:8000)
+# Create .env file:
+# VITE_API_URL=http://localhost:8000
 
 # Run development server
 npm run dev
@@ -146,11 +152,31 @@ npm run dev
 
 The frontend will be available at `http://localhost:5173`
 
+**Frontend Features:**
+- **Dashboard**: Welcome page with navigation
+- **Upload Page**: Drag-and-drop CSV upload or "Try with Sample Data" button
+  - Max file size: 50 MB
+  - Validates CSV format
+  - Shows warnings from backend
+  - Automatically navigates to Alerts page after successful upload
+- **Alerts Page**: View and filter prediction results
+  - Model switch between Random Forest and KNN
+  - Summary cards: Total Flows, Attacks Detected, Normal Flows, Model Disagreements
+  - Filters: Class, Severity, Attacks Only (default on), Disagreements Only
+  - Sortable table by confidence or severity
+  - Pagination with 25 rows per page
+  - Clickable rows to view alert details (placeholder for Phase 4)
+  - Severity badges (High/Medium/Low/None) with color coding
+  - Shows true label if present in uploaded file
+  - Shows model agreement status
+
 To build for production:
 
 ```bash
 npm run build
 ```
+
+The production build will be in the `dist/` directory.
 
 ## Testing
 
